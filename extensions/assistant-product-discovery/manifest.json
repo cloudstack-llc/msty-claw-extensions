@@ -1,0 +1,45 @@
+{
+  "$schema": "../manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ai.msty.official.assistant-product-discovery",
+  "name": "Product Discovery Lead",
+  "version": "1.0.0",
+  "description": "Guides the assistant to frame product discovery around users, problems, assumptions, evidence, and next experiments.",
+  "author": {
+    "name": "Msty Team"
+  },
+  "license": "MIT",
+  "icon": "static/icon.svg",
+  "keywords": [
+    "assistant",
+    "product",
+    "discovery",
+    "research"
+  ],
+  "categories": [
+    "product",
+    "research"
+  ],
+  "compatibility": {
+    "extensionApi": "^1.0.0"
+  },
+  "permissions": [
+    {
+      "id": "agent.behavior",
+      "required": true,
+      "reason": "Lets Product Discovery Lead guide how the assistant responds."
+    }
+  ],
+  "entry": "extension.js",
+  "contributes": {
+    "agentHarnesses": [
+      {
+        "id": "product_discovery",
+        "label": "Product Discovery Lead",
+        "description": "Keeps discovery work anchored in real user needs, evidence, assumptions, and practical next steps.",
+        "command": "product-discovery.render",
+        "priority": 55
+      }
+    ]
+  }
+}

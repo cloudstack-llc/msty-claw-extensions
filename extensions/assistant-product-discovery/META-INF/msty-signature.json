@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "signatureType": "msty-extension-package",
+  "algorithm": "Ed25519",
+  "hashAlgorithm": "SHA-256",
+  "signedAt": "2026-07-22T15:30:05.470Z",
+  "extensionId": "ai.msty.official.assistant-product-discovery",
+  "extensionVersion": "1.0.0",
+  "authorName": "Msty Team",
+  "certificateId": "msty-official-packages-v1",
+  "files": [
+    {
+      "path": "extension.js",
+      "sha256": "An+lZVB5yeF9RteHAhjKI/DF5zhOPWU94iGgaGX61Jw="
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "8/pzH37qIYc8101R8zE4/uKeFhe2+fAQzEKgkwFEqAw="
+    },
+    {
+      "path": "README.md",
+      "sha256": "6q5ZXPVIkNcBT+3kt6Vxo7suLC04IdTDEbLQfAwbN6Y="
+    },
+    {
+      "path": "static/icon.svg",
+      "sha256": "BuADmeD5uP9QOc+n8asnoA6nVlgGMOX2NSj8cLMn1TA="
+    }
+  ],
+  "signature": "FJpT7JDx5tNKrL7CEcPKtvmUN0bEiZlmskGNihvmMXl2vLwbHJ5ZNNJYYCB+5+nQgsarvzpux5DzNQ7z9RN6AQ=="
+}
