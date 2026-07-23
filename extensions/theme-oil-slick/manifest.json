@@ -1,0 +1,409 @@
+{
+  "$schema": "../manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ai.msty.official.theme-oil-slick",
+  "name": "Oil Slick",
+  "version": "1.0.0",
+  "description": "Faded oil-ink gestures sweep across wet obsidian and pearl paper. Petrol cyan, ultraviolet, and rose shimmer inside expressive dry-brush fibers.",
+  "author": {
+    "name": "Msty Team"
+  },
+  "license": "MIT",
+  "icon": "static/icon.svg",
+  "keywords": [
+    "theme",
+    "oil-slick",
+    "iridescent",
+    "holographic",
+    "petrol",
+    "nacre",
+    "dark",
+    "light"
+  ],
+  "categories": [
+    "theme"
+  ],
+  "compatibility": {
+    "extensionApi": "^1.0.0"
+  },
+  "permissions": [
+    {
+      "id": "themes.provide",
+      "required": true,
+      "reason": "Adds the Oil Slick theme you can apply in Settings."
+    }
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "oil_slick",
+        "name": "Oil Slick",
+        "description": "Faded oil-ink gestures with a restrained spectral shimmer.",
+        "previewImage": "static/oil-slick-dark.jpg",
+        "tokens": {
+          "background.app": {
+            "light": "oklch(0.97 0.008 255)",
+            "dark": "oklch(0.13 0.018 265)"
+          },
+          "surface.sidebar": {
+            "light": "oklch(0.95 0.014 255 / 0.58)",
+            "dark": "oklch(0.15 0.025 265 / 0.58)"
+          },
+          "surface.sidebar.backdrop": "blur(16px) saturate(1.5)",
+          "surface.sidebar.foreground": {
+            "light": "oklch(0.30 0.022 260)",
+            "dark": "oklch(0.87 0.018 255)"
+          },
+          "surface.sidebar.border": {
+            "light": "oklch(0.87 0.018 255)",
+            "dark": "oklch(0.28 0.035 265)"
+          },
+          "surface.sidebar.accent": {
+            "light": "oklch(0.92 0.024 245)",
+            "dark": "oklch(0.24 0.045 270)"
+          },
+          "surface.sidebar.accent.foreground": {
+            "light": "oklch(0.25 0.025 260)",
+            "dark": "oklch(0.94 0.012 250)"
+          },
+          "surface.card": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.18 0.025 265)"
+          },
+          "surface.popover": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.19 0.028 265)"
+          },
+          "surface.secondary": {
+            "light": "oklch(0.93 0.018 250)",
+            "dark": "oklch(0.24 0.035 265)"
+          },
+          "surface.secondary.foreground": {
+            "light": "oklch(0.30 0.022 260)",
+            "dark": "oklch(0.91 0.015 255)"
+          },
+          "surface.muted": {
+            "light": "oklch(0.95 0.012 255)",
+            "dark": "oklch(0.20 0.024 265)"
+          },
+          "surface.accent": {
+            "light": "oklch(0.91 0.028 240)",
+            "dark": "oklch(0.27 0.055 270)"
+          },
+          "surface.accent.foreground": {
+            "light": "oklch(0.25 0.025 260)",
+            "dark": "oklch(0.94 0.012 250)"
+          },
+          "surface.input": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.20 0.030 265)"
+          },
+          "surface.border": {
+            "light": "oklch(0.85 0.020 255)",
+            "dark": "oklch(0.31 0.040 265)"
+          },
+          "color.text": {
+            "light": "oklch(0.24 0.025 260)",
+            "dark": "oklch(0.93 0.014 255)"
+          },
+          "color.text.muted": {
+            "light": "oklch(0.43 0.032 260)",
+            "dark": "oklch(0.72 0.035 265)"
+          },
+          "color.primary": {
+            "light": "oklch(0.48 0.105 205)",
+            "dark": "oklch(0.78 0.125 195)"
+          },
+          "color.primary.foreground": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.16 0.025 220)"
+          },
+          "color.ring": {
+            "light": "oklch(0.48 0.105 205)",
+            "dark": "oklch(0.78 0.125 195)"
+          },
+          "color.destructive": {
+            "light": "oklch(0.53 0.205 10)",
+            "dark": "oklch(0.72 0.175 8)"
+          },
+          "color.destructive.foreground": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.17 0.035 8)"
+          },
+          "color.success": {
+            "light": "oklch(0.49 0.125 160)",
+            "dark": "oklch(0.77 0.145 155)"
+          },
+          "color.success.foreground": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.17 0.030 160)"
+          },
+          "color.warning": {
+            "light": "oklch(0.50 0.105 85)",
+            "dark": "oklch(0.80 0.130 85)"
+          },
+          "color.warning.foreground": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.18 0.030 85)"
+          },
+          "color.info": {
+            "light": "oklch(0.50 0.155 265)",
+            "dark": "oklch(0.76 0.130 265)"
+          },
+          "color.info.foreground": {
+            "light": "oklch(0.985 0.006 255)",
+            "dark": "oklch(0.17 0.035 265)"
+          },
+          "font.ui": "'Space Grotesk', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "font.mono": "'Space Mono', ui-monospace, monospace",
+          "font.google": "Space Grotesk:wght@400;500;600;700, Sora:wght@400;500;600;700, Chivo:wght@400;500;600;700, Syne:wght@400;500;600;700;800, Unbounded:wght@400;500;600;700, Space Mono:wght@400;700",
+          "radius.control": "10px",
+          "surface.assistant": "color-mix(in oklch, var(--card) 55%, transparent)",
+          "surface.assistant.border": "color-mix(in oklch, var(--border) 30%, transparent)",
+          "surface.assistant.backdrop": "blur(14px) saturate(1.5)",
+          "surface.composer": "color-mix(in oklch, var(--card) 60%, transparent)",
+          "surface.composer.backdrop": "blur(16px) saturate(1.5)"
+        },
+        "variables": {
+          "--composer-radius": "14px",
+          "--bubble-radius": "12px",
+          "--popover-radius": "14px",
+          "--pill-radius": "999px",
+          "--composer-shadow": {
+            "light": "0 2px 16px oklch(0.24 0.025 260 / 0.10)",
+            "dark": "0 5px 24px oklch(0.78 0.125 195 / 0.10)"
+          },
+          "--selection": {
+            "light": "oklch(0.48 0.105 205 / 0.18)",
+            "dark": "oklch(0.78 0.125 195 / 0.22)"
+          },
+          "--button-shadow": "none",
+          "--bubble-shadow": "none",
+          "--pill-shadow": "none",
+          "--popover-shadow": {
+            "light": "0 5px 20px oklch(0.24 0.025 260 / 0.14)",
+            "dark": "0 8px 28px oklch(0.05 0.015 265 / 0.64)"
+          }
+        },
+        "assets": {
+          "backgroundImageLight": "static/oil-slick-light.jpg",
+          "backgroundImageDark": "static/oil-slick-dark.jpg"
+        },
+        "settings": {
+          "title": "Oil Slick options",
+          "description": "Set the brushwork, spectral detail, softness, and glow.",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "showBackground": {
+                "type": "boolean",
+                "title": "Show brushwork",
+                "description": "Faded spectral brushwork behind the workspace.",
+                "default": true,
+                "x-msty-order": 1,
+                "x-msty-theme": [
+                  {
+                    "variable": "--app-background-image",
+                    "values": {
+                      "true": "{{backgroundImage}}",
+                      "false": "none"
+                    }
+                  },
+                  {
+                    "variable": "--app-bg-overlay",
+                    "values": {
+                      "false": "transparent"
+                    }
+                  }
+                ]
+              },
+              "iridescence": {
+                "type": "number",
+                "title": "Iridescence",
+                "description": "How strongly the petrol sheen shows through.",
+                "default": 30,
+                "minimum": 0,
+                "maximum": 100,
+                "multipleOf": 2,
+                "x-msty-control": "slider",
+                "x-msty-order": 2,
+                "x-msty-visibleWhen": "showBackground",
+                "x-msty-theme": {
+                  "variable": "--app-background-opacity",
+                  "value": "calc({{value}} / 100)"
+                }
+              },
+              "sheen": {
+                "type": "string",
+                "title": "Sheen",
+                "description": "The spectral accent used for buttons, links, focus rings, selections, and glow.",
+                "default": "petrol",
+                "enum": [
+                  "petrol",
+                  "violet",
+                  "magenta"
+                ],
+                "x-msty-enum-labels": [
+                  "Petrol",
+                  "Violet",
+                  "Magenta"
+                ],
+                "x-msty-control": "segmented",
+                "x-msty-order": 3,
+                "x-msty-theme": [
+                  {
+                    "variable": "--primary",
+                    "values": {
+                      "petrol": "oklch(0.68 0.130 200)",
+                      "violet": "oklch(0.68 0.160 295)",
+                      "magenta": "oklch(0.68 0.180 345)"
+                    }
+                  },
+                  {
+                    "variable": "--primary-foreground",
+                    "values": {
+                      "petrol": "oklch(0.16 0.025 260)",
+                      "violet": "oklch(0.16 0.025 260)",
+                      "magenta": "oklch(0.16 0.025 260)"
+                    }
+                  },
+                  {
+                    "variable": "--ring",
+                    "values": {
+                      "petrol": "oklch(0.68 0.130 200)",
+                      "violet": "oklch(0.68 0.160 295)",
+                      "magenta": "oklch(0.68 0.180 345)"
+                    }
+                  },
+                  {
+                    "variable": "--selection",
+                    "values": {
+                      "petrol": "oklch(0.68 0.130 200 / 0.22)",
+                      "violet": "oklch(0.68 0.160 295 / 0.22)",
+                      "magenta": "oklch(0.68 0.180 345 / 0.22)"
+                    }
+                  }
+                ]
+              },
+              "softness": {
+                "type": "string",
+                "title": "Softness",
+                "description": "How rounded the corners and surfaces feel.",
+                "default": "round",
+                "enum": [
+                  "crisp",
+                  "round",
+                  "pillowy"
+                ],
+                "x-msty-enum-labels": [
+                  "Crisp",
+                  "Round",
+                  "Pillowy"
+                ],
+                "x-msty-control": "segmented",
+                "x-msty-order": 4,
+                "x-msty-theme": [
+                  {
+                    "variable": "--radius",
+                    "values": {
+                      "crisp": "5px",
+                      "round": "10px",
+                      "pillowy": "18px"
+                    }
+                  },
+                  {
+                    "variable": "--composer-radius",
+                    "values": {
+                      "crisp": "7px",
+                      "round": "14px",
+                      "pillowy": "22px"
+                    }
+                  },
+                  {
+                    "variable": "--bubble-radius",
+                    "values": {
+                      "crisp": "6px",
+                      "round": "12px",
+                      "pillowy": "20px"
+                    }
+                  },
+                  {
+                    "variable": "--popover-radius",
+                    "values": {
+                      "crisp": "7px",
+                      "round": "14px",
+                      "pillowy": "20px"
+                    }
+                  }
+                ]
+              },
+              "glow": {
+                "type": "number",
+                "title": "Wet glow",
+                "description": "A luminous halo of the sheen around the composer, cards, and bubbles.",
+                "default": 3,
+                "minimum": 0,
+                "maximum": 10,
+                "x-msty-control": "slider",
+                "x-msty-order": 5,
+                "x-msty-theme": [
+                  {
+                    "variable": "--composer-shadow",
+                    "value": "0 6px 24px color-mix(in srgb, var(--primary) calc({{value}} * 3%), transparent)"
+                  },
+                  {
+                    "variable": "--composer-shadow-focus",
+                    "value": "0 8px 30px color-mix(in srgb, var(--primary) calc({{value}} * 4%), transparent)"
+                  },
+                  {
+                    "variable": "--button-shadow",
+                    "value": "0 2px 8px color-mix(in srgb, var(--primary) calc({{value}} * 2.5%), transparent)"
+                  },
+                  {
+                    "variable": "--assistant-shadow",
+                    "value": "0 4px 18px color-mix(in srgb, var(--primary) calc({{value}} * 2%), transparent)"
+                  },
+                  {
+                    "variable": "--bubble-shadow",
+                    "value": "0 3px 14px color-mix(in srgb, var(--primary) calc({{value}} * 2%), transparent)"
+                  }
+                ]
+              },
+              "uiFont": {
+                "type": "string",
+                "title": "Font",
+                "description": "Typeface for the whole interface. All options load automatically.",
+                "default": "spaceGrotesk",
+                "enum": [
+                  "spaceGrotesk",
+                  "sora",
+                  "chivo",
+                  "syne",
+                  "unbounded"
+                ],
+                "x-msty-enum-labels": [
+                  "Space Grotesk",
+                  "Sora",
+                  "Chivo",
+                  "Syne",
+                  "Unbounded"
+                ],
+                "x-msty-order": 6,
+                "x-msty-theme": {
+                  "variable": "--font-sans",
+                  "values": {
+                    "spaceGrotesk": "'Space Grotesk', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+                    "sora": "'Sora', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+                    "chivo": "'Chivo', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+                    "syne": "'Syne', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+                    "unbounded": "'Unbounded', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

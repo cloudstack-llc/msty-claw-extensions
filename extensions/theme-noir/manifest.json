@@ -1,0 +1,360 @@
+{
+  "$schema": "../manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ai.msty.official.theme-noir",
+  "name": "Noir",
+  "version": "1.0.0",
+  "description": "A black-and-white detective film in app form. Pure monochrome — no color, only grayscale, dramatic depth, a single spotlit tone, and venetian-blind grain. Smoky dark mode and a high-key newsprint light mode.",
+  "author": {
+    "name": "Msty Team"
+  },
+  "license": "MIT",
+  "icon": "static/icon.svg",
+  "keywords": [
+    "theme",
+    "noir",
+    "black-and-white",
+    "monochrome",
+    "grayscale",
+    "cinematic",
+    "dark",
+    "light"
+  ],
+  "categories": [
+    "theme"
+  ],
+  "compatibility": {
+    "extensionApi": "^1.0.0"
+  },
+  "permissions": [
+    {
+      "id": "themes.provide",
+      "required": true,
+      "reason": "Adds the Noir theme you can apply in Settings."
+    }
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "noir",
+        "name": "Noir",
+        "description": "Pure black-and-white film noir — grayscale only, a single spotlit tone, and cinematic depth.",
+        "previewImage": "static/noir-dark.jpg",
+        "tokens": {
+          "background.app": {
+            "dark": "#0b0b0d",
+            "light": "#f2f1ee"
+          },
+          "surface.sidebar": {
+            "dark": "color-mix(in oklch, #08080a 62%, transparent)",
+            "light": "color-mix(in oklch, #e9e8e3 62%, transparent)"
+          },
+          "surface.sidebar.backdrop": "blur(16px) saturate(1.2)",
+          "surface.sidebar.foreground": {
+            "dark": "#cfcfd6",
+            "light": "#2a2a30"
+          },
+          "surface.sidebar.border": {
+            "dark": "#222227",
+            "light": "#c4c3bb"
+          },
+          "surface.sidebar.accent": {
+            "dark": "#1c1c22",
+            "light": "#d4d3cb"
+          },
+          "surface.sidebar.accent.foreground": {
+            "dark": "#ededf0",
+            "light": "#15151a"
+          },
+          "surface.card": {
+            "dark": "#131316",
+            "light": "#fbfbf9"
+          },
+          "surface.popover": {
+            "dark": "#131316",
+            "light": "#fbfbf9"
+          },
+          "surface.secondary": {
+            "dark": "#161619",
+            "light": "#eae9e3"
+          },
+          "surface.secondary.foreground": {
+            "dark": "#ededf0",
+            "light": "#15151a"
+          },
+          "surface.muted": {
+            "dark": "#121215",
+            "light": "#eae9e3"
+          },
+          "surface.accent": {
+            "dark": "#1a1a1f",
+            "light": "#d8d7cf"
+          },
+          "surface.accent.foreground": {
+            "dark": "#ededf0",
+            "light": "#15151a"
+          },
+          "surface.input": {
+            "dark": "#161619",
+            "light": "#fbfbf9"
+          },
+          "surface.border": {
+            "dark": "#2a2a30",
+            "light": "#c4c3bb"
+          },
+          "color.text": {
+            "dark": "#ededf0",
+            "light": "#15151a"
+          },
+          "color.text.muted": {
+            "dark": "#8c8c93",
+            "light": "#4a4a50"
+          },
+          "color.primary": {
+            "dark": "#ffffff",
+            "light": "#000000"
+          },
+          "color.primary.foreground": {
+            "dark": "#000000",
+            "light": "#ffffff"
+          },
+          "color.ring": {
+            "dark": "#9a9aa3",
+            "light": "#6a6a72"
+          },
+          "color.destructive": {
+            "dark": "#d9d9de",
+            "light": "#3a3a40"
+          },
+          "color.destructive.foreground": {
+            "dark": "#000000",
+            "light": "#ffffff"
+          },
+          "color.success": {
+            "dark": "#cfcfd6",
+            "light": "#4a4a52"
+          },
+          "color.success.foreground": {
+            "dark": "#000000",
+            "light": "#ffffff"
+          },
+          "color.warning": {
+            "dark": "#b8b8bf",
+            "light": "#54545c"
+          },
+          "color.warning.foreground": {
+            "dark": "#000000",
+            "light": "#ffffff"
+          },
+          "color.info": {
+            "dark": "#a4a4ac",
+            "light": "#5e5e66"
+          },
+          "color.info.foreground": {
+            "dark": "#000000",
+            "light": "#ffffff"
+          },
+          "font.ui": "'Inter', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "font.serif": "'Playfair Display', Georgia, serif",
+          "font.mono": "'JetBrains Mono', ui-monospace, monospace",
+          "font.google": "Inter:wght@400;500;600;700, Work Sans:wght@400;500;600;700, Playfair Display:wght@400;500;600;700, Libre Baskerville:wght@400;700, Cinzel:wght@400;500;600;700, JetBrains Mono:wght@400;500",
+          "radius.control": "3px",
+          "surface.assistant": "color-mix(in oklch, var(--card) 55%, transparent)",
+          "surface.assistant.border": "color-mix(in oklch, var(--border) 30%, transparent)",
+          "surface.assistant.backdrop": "blur(10px)",
+          "surface.composer": "color-mix(in oklch, var(--card) 60%, transparent)",
+          "surface.composer.backdrop": "blur(8px)"
+        },
+        "variables": {
+          "--pill-radius": "3px",
+          "--composer-radius": "4px",
+          "--bubble-radius": "4px",
+          "--popover-radius": "3px",
+          "--selection": {
+            "dark": "rgba(255, 255, 255, 0.22)",
+            "light": "rgba(0, 0, 0, 0.16)"
+          }
+        },
+        "assets": {
+          "backgroundImageDark": "static/noir-dark.jpg",
+          "backgroundImageLight": "static/noir-light.jpg"
+        },
+        "settings": {
+          "title": "Noir options",
+          "description": "Set the spotlight tone, the depth, and the grain.",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "showBackground": {
+                "type": "boolean",
+                "title": "Show grain",
+                "description": "Venetian-blind shadow and film-grain artwork.",
+                "default": true,
+                "x-msty-order": 1,
+                "x-msty-theme": [
+                  {
+                    "variable": "--app-background-image",
+                    "values": {
+                      "true": "{{backgroundImage}}",
+                      "false": "none"
+                    }
+                  },
+                  {
+                    "variable": "--app-bg-overlay",
+                    "values": {
+                      "false": "transparent"
+                    }
+                  }
+                ]
+              },
+              "grainStrength": {
+                "type": "number",
+                "title": "Grain strength",
+                "default": 10,
+                "minimum": 0,
+                "maximum": 100,
+                "multipleOf": 10,
+                "x-msty-control": "slider",
+                "x-msty-order": 2,
+                "x-msty-visibleWhen": "showBackground",
+                "x-msty-theme": {
+                  "variable": "--app-background-opacity",
+                  "value": "calc({{value}} / 100)"
+                }
+              },
+              "spotlight": {
+                "type": "string",
+                "title": "Spotlight",
+                "description": "How strongly selected text and focus rings stand out. Soft is low-key, True is balanced, Hard is stark.",
+                "default": "true",
+                "enum": [
+                  "soft",
+                  "true",
+                  "hard"
+                ],
+                "x-msty-enum-labels": [
+                  "Soft",
+                  "True",
+                  "Hard"
+                ],
+                "x-msty-control": "segmented",
+                "x-msty-order": 3,
+                "x-msty-theme": [
+                  {
+                    "variable": "--selection",
+                    "values": {
+                      "soft": "rgba(128, 128, 132, 0.22)",
+                      "true": "rgba(128, 128, 132, 0.32)",
+                      "hard": "rgba(128, 128, 132, 0.45)"
+                    }
+                  }
+                ]
+              },
+              "depth": {
+                "type": "string",
+                "title": "Depth",
+                "description": "Cinematic drop-shadow under the composer and menus.",
+                "default": "sharp",
+                "enum": [
+                  "soft",
+                  "sharp",
+                  "hard"
+                ],
+                "x-msty-enum-labels": [
+                  "Soft",
+                  "Sharp",
+                  "Hard"
+                ],
+                "x-msty-control": "segmented",
+                "x-msty-order": 4,
+                "x-msty-theme": [
+                  {
+                    "variable": "--composer-shadow",
+                    "values": {
+                      "soft": "0 6px 20px rgba(0,0,0,0.25)",
+                      "sharp": "0 12px 30px rgba(0,0,0,0.42)",
+                      "hard": "0 22px 52px rgba(0,0,0,0.6)"
+                    }
+                  },
+                  {
+                    "variable": "--composer-shadow-focus",
+                    "values": {
+                      "soft": "0 10px 28px rgba(0,0,0,0.32)",
+                      "sharp": "0 16px 40px rgba(0,0,0,0.5)",
+                      "hard": "0 26px 60px rgba(0,0,0,0.68)"
+                    }
+                  },
+                  {
+                    "variable": "--popover-shadow",
+                    "values": {
+                      "soft": "0 8px 22px rgba(0,0,0,0.28)",
+                      "sharp": "0 14px 34px rgba(0,0,0,0.45)",
+                      "hard": "0 22px 50px rgba(0,0,0,0.62)"
+                    }
+                  }
+                ]
+              },
+              "uiFont": {
+                "type": "string",
+                "title": "Font",
+                "description": "Typeface for the whole interface. All options load automatically.",
+                "default": "inter",
+                "enum": [
+                  "inter",
+                  "workSans",
+                  "playfair",
+                  "libreBaskerville",
+                  "cinzel"
+                ],
+                "x-msty-enum-labels": [
+                  "Inter",
+                  "Work Sans",
+                  "Playfair Display",
+                  "Libre Baskerville",
+                  "Cinzel"
+                ],
+                "x-msty-order": 5,
+                "x-msty-theme": {
+                  "variable": "--font-sans",
+                  "values": {
+                    "inter": "'Inter', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+                    "workSans": "'Work Sans', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+                    "playfair": "'Playfair Display', Georgia, \"Times New Roman\", serif",
+                    "libreBaskerville": "'Libre Baskerville', Georgia, \"Times New Roman\", serif",
+                    "cinzel": "'Cinzel', Georgia, \"Times New Roman\", serif"
+                  }
+                }
+              },
+              "corners": {
+                "type": "string",
+                "title": "Edges",
+                "description": "How square the frame feels, from hard-cut to gently rounded.",
+                "default": "clean",
+                "enum": [
+                  "cut",
+                  "clean",
+                  "rounded"
+                ],
+                "x-msty-enum-labels": [
+                  "Cut",
+                  "Clean",
+                  "Rounded"
+                ],
+                "x-msty-control": "segmented",
+                "x-msty-order": 6,
+                "x-msty-theme": {
+                  "variable": "--radius",
+                  "values": {
+                    "cut": "0px",
+                    "clean": "6px",
+                    "rounded": "12px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

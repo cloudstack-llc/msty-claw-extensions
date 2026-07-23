@@ -1,0 +1,355 @@
+{
+  "$schema": "../manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ai.msty.official.theme-rosewood",
+  "name": "Rosewood",
+  "version": "1.0.0",
+  "description": "Oxblood gouache, faded parchment, and imperfect brass gestures meet rosewood grain in a bold, nonfigurative artist's study.",
+  "author": {
+    "name": "Msty Team"
+  },
+  "license": "MIT",
+  "icon": "static/icon.svg",
+  "keywords": [
+    "theme",
+    "rosewood",
+    "wine",
+    "burgundy",
+    "luxury",
+    "warm",
+    "dark",
+    "light"
+  ],
+  "categories": [
+    "theme"
+  ],
+  "compatibility": {
+    "extensionApi": "^1.0.0"
+  },
+  "permissions": [
+    {
+      "id": "themes.provide",
+      "required": true,
+      "reason": "Adds the Rosewood theme you can apply in Settings."
+    }
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "rosewood",
+        "name": "Rosewood",
+        "description": "Oxblood gouache and antique-brass gestures over rosewood grain.",
+        "previewImage": "static/rosewood-dark.jpg",
+        "tokens": {
+          "background.app": {
+            "light": "oklch(0.955 0.018 65)",
+            "dark": "oklch(0.16 0.030 25)"
+          },
+          "surface.sidebar": {
+            "light": "oklch(0.92 0.030 55 / 0.62)",
+            "dark": "oklch(0.15 0.035 25 / 0.62)"
+          },
+          "surface.sidebar.backdrop": "blur(14px) saturate(1.2)",
+          "surface.sidebar.foreground": {
+            "light": "oklch(0.30 0.045 28)",
+            "dark": "oklch(0.86 0.035 50)"
+          },
+          "surface.sidebar.border": {
+            "light": "oklch(0.79 0.045 45)",
+            "dark": "oklch(0.32 0.060 25)"
+          },
+          "surface.sidebar.accent": {
+            "light": "oklch(0.88 0.045 48)",
+            "dark": "oklch(0.26 0.070 25)"
+          },
+          "surface.sidebar.accent.foreground": {
+            "light": "oklch(0.25 0.050 25)",
+            "dark": "oklch(0.92 0.025 55)"
+          },
+          "surface.card": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.205 0.038 25)"
+          },
+          "surface.popover": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.215 0.040 25)"
+          },
+          "surface.secondary": {
+            "light": "oklch(0.91 0.028 55)",
+            "dark": "oklch(0.25 0.045 25)"
+          },
+          "surface.secondary.foreground": {
+            "light": "oklch(0.25 0.050 25)",
+            "dark": "oklch(0.92 0.025 55)"
+          },
+          "surface.muted": {
+            "light": "oklch(0.94 0.020 60)",
+            "dark": "oklch(0.22 0.035 25)"
+          },
+          "surface.accent": {
+            "light": "oklch(0.88 0.045 48)",
+            "dark": "oklch(0.27 0.075 25)"
+          },
+          "surface.accent.foreground": {
+            "light": "oklch(0.25 0.050 25)",
+            "dark": "oklch(0.92 0.025 55)"
+          },
+          "surface.input": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.225 0.040 25)"
+          },
+          "surface.border": {
+            "light": "oklch(0.79 0.045 45)",
+            "dark": "oklch(0.35 0.065 25)"
+          },
+          "color.text": {
+            "light": "oklch(0.24 0.050 25)",
+            "dark": "oklch(0.92 0.025 55)"
+          },
+          "color.text.muted": {
+            "light": "oklch(0.43 0.045 30)",
+            "dark": "oklch(0.72 0.040 40)"
+          },
+          "color.primary": {
+            "light": "oklch(0.46 0.135 25)",
+            "dark": "oklch(0.76 0.105 75)"
+          },
+          "color.primary.foreground": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.18 0.035 30)"
+          },
+          "color.ring": {
+            "light": "oklch(0.46 0.135 25)",
+            "dark": "oklch(0.76 0.105 75)"
+          },
+          "color.destructive": {
+            "light": "oklch(0.49 0.170 25)",
+            "dark": "oklch(0.70 0.175 25)"
+          },
+          "color.destructive.foreground": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.17 0.035 25)"
+          },
+          "color.success": {
+            "light": "oklch(0.47 0.105 145)",
+            "dark": "oklch(0.72 0.120 140)"
+          },
+          "color.success.foreground": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.18 0.030 145)"
+          },
+          "color.warning": {
+            "light": "oklch(0.49 0.105 80)",
+            "dark": "oklch(0.76 0.125 80)"
+          },
+          "color.warning.foreground": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.18 0.030 80)"
+          },
+          "color.info": {
+            "light": "oklch(0.47 0.095 245)",
+            "dark": "oklch(0.73 0.090 245)"
+          },
+          "color.info.foreground": {
+            "light": "oklch(0.985 0.010 70)",
+            "dark": "oklch(0.18 0.030 245)"
+          },
+          "font.ui": "'Lora', Georgia, 'Times New Roman', serif",
+          "font.mono": "'JetBrains Mono', ui-monospace, monospace",
+          "font.google": "Lora:wght@400;500;600;700, Source Serif 4:wght@400;500;600;700, Cormorant Garamond:wght@400;500;600;700, Playfair Display:wght@400;500;600;700, Work Sans:wght@400;500;600;700, JetBrains Mono:wght@400;500",
+          "radius.control": "6px",
+          "surface.assistant": "color-mix(in oklch, var(--card) 55%, transparent)",
+          "surface.assistant.border": "color-mix(in oklch, var(--border) 30%, transparent)",
+          "surface.assistant.backdrop": "blur(12px) saturate(1.2)",
+          "surface.composer": "color-mix(in oklch, var(--card) 60%, transparent)",
+          "surface.composer.backdrop": "blur(14px) saturate(1.2)"
+        },
+        "variables": {
+          "--composer-radius": "10px",
+          "--bubble-radius": "8px",
+          "--popover-radius": "8px",
+          "--pill-radius": "9999px",
+          "--composer-shadow": {
+            "light": "0 4px 20px oklch(0.34 0.060 28 / 0.12)",
+            "dark": "0 8px 30px oklch(0.07 0.025 25 / 0.60)"
+          },
+          "--selection": {
+            "light": "oklch(0.46 0.135 25 / 0.20)",
+            "dark": "oklch(0.76 0.105 75 / 0.24)"
+          },
+          "--button-shadow": {
+            "light": "0 2px 8px oklch(0.34 0.060 28 / 0.12)",
+            "dark": "0 3px 12px oklch(0.07 0.025 25 / 0.46)"
+          }
+        },
+        "assets": {
+          "backgroundImageLight": "static/rosewood-light.jpg",
+          "backgroundImageDark": "static/rosewood-dark.jpg"
+        },
+        "settings": {
+          "title": "Rosewood options",
+          "description": "Set the painted artwork, finish detail, candlelight, and type.",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "showBackground": {
+                "type": "boolean",
+                "title": "Show painting",
+                "description": "Faded gouache and marquetry artwork behind the workspace.",
+                "default": true,
+                "x-msty-order": 1,
+                "x-msty-theme": [
+                  {
+                    "variable": "--app-background-image",
+                    "values": {
+                      "true": "{{backgroundImage}}",
+                      "false": "none"
+                    }
+                  },
+                  {
+                    "variable": "--app-bg-overlay",
+                    "values": {
+                      "false": "transparent"
+                    }
+                  }
+                ]
+              },
+              "grainStrength": {
+                "type": "number",
+                "title": "Grain depth",
+                "description": "How strongly the rosewood grain shows through.",
+                "default": 30,
+                "minimum": 0,
+                "maximum": 100,
+                "multipleOf": 2,
+                "x-msty-control": "slider",
+                "x-msty-order": 2,
+                "x-msty-visibleWhen": "showBackground",
+                "x-msty-theme": {
+                  "variable": "--app-background-opacity",
+                  "value": "calc({{value}} / 100)"
+                }
+              },
+              "woodTone": {
+                "type": "string",
+                "title": "Finish detail",
+                "description": "The accent used for buttons, links, focus rings, selections, and candlelight.",
+                "default": "oxblood",
+                "enum": [
+                  "oxblood",
+                  "mahogany",
+                  "brass"
+                ],
+                "x-msty-enum-labels": [
+                  "Oxblood",
+                  "Mahogany",
+                  "Brass"
+                ],
+                "x-msty-control": "segmented",
+                "x-msty-order": 3,
+                "x-msty-theme": [
+                  {
+                    "variable": "--primary",
+                    "values": {
+                      "oxblood": "oklch(0.66 0.150 25)",
+                      "mahogany": "oklch(0.66 0.110 40)",
+                      "brass": "oklch(0.72 0.100 75)"
+                    }
+                  },
+                  {
+                    "variable": "--primary-foreground",
+                    "values": {
+                      "oxblood": "oklch(0.18 0.035 30)",
+                      "mahogany": "oklch(0.18 0.035 30)",
+                      "brass": "oklch(0.18 0.035 30)"
+                    }
+                  },
+                  {
+                    "variable": "--ring",
+                    "values": {
+                      "oxblood": "oklch(0.66 0.150 25)",
+                      "mahogany": "oklch(0.66 0.110 40)",
+                      "brass": "oklch(0.72 0.100 75)"
+                    }
+                  },
+                  {
+                    "variable": "--selection",
+                    "values": {
+                      "oxblood": "oklch(0.66 0.150 25 / 0.20)",
+                      "mahogany": "oklch(0.66 0.110 40 / 0.20)",
+                      "brass": "oklch(0.72 0.100 75 / 0.20)"
+                    }
+                  }
+                ]
+              },
+              "candlelight": {
+                "type": "integer",
+                "title": "Candlelight",
+                "description": "Warmth of the ambient light on surfaces.",
+                "default": 4,
+                "minimum": 0,
+                "maximum": 10,
+                "multipleOf": 1,
+                "x-msty-control": "slider",
+                "x-msty-order": 4,
+                "x-msty-theme": [
+                  {
+                    "variable": "--composer-shadow",
+                    "value": "0 6px 24px color-mix(in srgb, var(--primary) calc({{value}} * 3%), transparent)"
+                  },
+                  {
+                    "variable": "--composer-shadow-focus",
+                    "value": "0 8px 30px color-mix(in srgb, var(--primary) calc({{value}} * 4%), transparent)"
+                  },
+                  {
+                    "variable": "--button-shadow",
+                    "value": "0 2px 8px color-mix(in srgb, var(--primary) calc({{value}} * 2.5%), transparent)"
+                  },
+                  {
+                    "variable": "--assistant-shadow",
+                    "value": "0 4px 18px color-mix(in srgb, var(--primary) calc({{value}} * 2%), transparent)"
+                  },
+                  {
+                    "variable": "--bubble-shadow",
+                    "value": "0 3px 14px color-mix(in srgb, var(--primary) calc({{value}} * 2%), transparent)"
+                  }
+                ]
+              },
+              "uiFont": {
+                "type": "string",
+                "title": "Font",
+                "description": "Typeface for the whole interface. All options load automatically.",
+                "default": "lora",
+                "enum": [
+                  "lora",
+                  "sourceSerif",
+                  "cormorant",
+                  "playfair",
+                  "workSans"
+                ],
+                "x-msty-enum-labels": [
+                  "Lora",
+                  "Source Serif 4",
+                  "Cormorant Garamond",
+                  "Playfair Display",
+                  "Work Sans"
+                ],
+                "x-msty-order": 5,
+                "x-msty-theme": {
+                  "variable": "--font-sans",
+                  "values": {
+                    "lora": "'Lora', Georgia, 'Times New Roman', serif",
+                    "sourceSerif": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+                    "cormorant": "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
+                    "playfair": "'Playfair Display', Georgia, 'Times New Roman', serif",
+                    "workSans": "'Work Sans', ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
