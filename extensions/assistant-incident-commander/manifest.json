@@ -1,0 +1,45 @@
+{
+  "$schema": "../manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ai.msty.official.assistant-incident-commander",
+  "name": "Incident Commander",
+  "version": "1.0.0",
+  "description": "Guides the assistant through cybersecurity incident response with containment, evidence, recovery, and communications discipline.",
+  "author": {
+    "name": "Msty Team"
+  },
+  "license": "MIT",
+  "icon": "static/icon.svg",
+  "keywords": [
+    "assistant",
+    "security",
+    "incident",
+    "response"
+  ],
+  "categories": [
+    "security",
+    "operations"
+  ],
+  "compatibility": {
+    "extensionApi": "^1.0.0"
+  },
+  "permissions": [
+    {
+      "id": "agent.behavior",
+      "required": true,
+      "reason": "Lets Incident Commander guide how the assistant responds."
+    }
+  ],
+  "entry": "extension.js",
+  "contributes": {
+    "agentHarnesses": [
+      {
+        "id": "incident_commander",
+        "label": "Incident Commander",
+        "description": "Structures incident response around triage, containment, recovery, evidence, and after-action learning.",
+        "command": "incident-commander.render",
+        "priority": 70
+      }
+    ]
+  }
+}

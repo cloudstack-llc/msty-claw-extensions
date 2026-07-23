@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "signatureType": "msty-extension-package",
+  "algorithm": "Ed25519",
+  "hashAlgorithm": "SHA-256",
+  "signedAt": "2026-07-22T15:30:05.653Z",
+  "extensionId": "ai.msty.official.assistant-incident-commander",
+  "extensionVersion": "1.0.0",
+  "authorName": "Msty Team",
+  "certificateId": "msty-official-packages-v1",
+  "files": [
+    {
+      "path": "extension.js",
+      "sha256": "jds29cQFrPhldaPugyqp+uXHkWfkSSFYOl1UpkXCMrU="
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "dL7TUJnqq1Vv7E/xcQdgR88kaeukUtJUfImz4N7URkY="
+    },
+    {
+      "path": "README.md",
+      "sha256": "KW5aG+oAOG3Tg1wCpM1AZD6R7To3pEY2ubr7/CFH03Y="
+    },
+    {
+      "path": "static/icon.svg",
+      "sha256": "Jp3aAxDn+qOc9vkzaFLKvA/4J6V/OSKKuOW45SCE0jM="
+    }
+  ],
+  "signature": "DQNPix3fuHZUMRsoLwVWyOBkZhsuoIjMLVj4AjUAF0wbf8fmyE2qCoZu4PYHdVn8VjxVG3miASIlDlbVFsmAAw=="
+}
