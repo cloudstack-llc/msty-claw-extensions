@@ -1,0 +1,494 @@
+{
+  "$schema": "../manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "ai.msty.official.living-wiki",
+  "name": "Living Wiki",
+  "version": "1.1.12",
+  "description": "Maintains a user-owned markdown wiki from notes, text files, and PDFs, with review-first updates.",
+  "author": {
+    "name": "Msty Team"
+  },
+  "license": "MIT",
+  "icon": "static/icon.svg",
+  "keywords": [
+    "wiki",
+    "knowledge",
+    "notes",
+    "pdf",
+    "research",
+    "automation"
+  ],
+  "categories": [
+    "productivity",
+    "knowledge",
+    "workspace"
+  ],
+  "compatibility": {
+    "extensionApi": "^1.0.0"
+  },
+  "permissions": [
+    {
+      "id": "settings.provide",
+      "required": true,
+      "reason": "Lets you choose wiki behavior such as review mode, PDF page limit, and file types."
+    },
+    {
+      "id": "files.read",
+      "required": true,
+      "reason": "Reads files inside the wiki folder you choose."
+    },
+    {
+      "id": "files.write",
+      "required": true,
+      "reason": "Creates wiki pages, review files, and local wiki indexes inside the wiki folder you choose."
+    },
+    {
+      "id": "models.infer",
+      "required": true,
+      "reason": "Uses your selected model to propose wiki updates from source files."
+    },
+    {
+      "id": "context.provide",
+      "required": true,
+      "reason": "Reads your outgoing prompt when Living Wiki is on so it can add matching wiki pages and source summaries."
+    },
+    {
+      "id": "tools.provide",
+      "required": true,
+      "reason": "Lets the assistant search and read selected Living Wiki sources during a conversation."
+    },
+    {
+      "id": "messages.read",
+      "required": true,
+      "reason": "Reads an assistant reply when you choose to add that reply to Living Wiki review."
+    },
+    {
+      "id": "storage.local",
+      "required": true,
+      "reason": "Remembers the wiki folder and recent workspace state on this device."
+    },
+    {
+      "id": "tasks.provide",
+      "required": true,
+      "reason": "Adds Update Living Wiki to saved tasks so the wiki can stay current when source files change."
+    },
+    {
+      "id": "ui.workspace",
+      "required": true,
+      "reason": "Adds Living Wiki to Extensions."
+    },
+    {
+      "id": "ui.fullView",
+      "required": true,
+      "reason": "Opens the Living Wiki workspace."
+    },
+    {
+      "id": "ui.drawer",
+      "required": true,
+      "reason": "Opens native, resizable panels to review proposed changes and edit settings."
+    },
+    {
+      "id": "ui.dialog",
+      "required": true,
+      "reason": "Opens the default model picker from Living Wiki settings."
+    },
+    {
+      "id": "ui.messageInline",
+      "required": true,
+      "reason": "Shows Add to Living Wiki on assistant replies."
+    },
+    {
+      "id": "commands.provide",
+      "required": false,
+      "reason": "Adds optional commands for opening and updating Living Wiki."
+    },
+    {
+      "id": "clipboard.write",
+      "required": false,
+      "reason": "Copies paths, source summaries, or review text when you choose Copy."
+    },
+    {
+      "id": "notifications.show",
+      "required": false,
+      "reason": "Confirms completed wiki updates and review actions."
+    }
+  ],
+  "entry": "extension.js",
+  "contributes": {
+    "settings": [
+      {
+        "id": "living_wiki_settings",
+        "title": "Living Wiki",
+        "schema": {
+          "type": "object",
+          "x-msty-sections": [
+            {
+              "id": "sources",
+              "title": "Sources"
+            },
+            {
+              "id": "updates",
+              "title": "Updates"
+            },
+            {
+              "id": "documents",
+              "title": "Documents"
+            },
+            {
+              "id": "models",
+              "title": "Models"
+            }
+          ],
+          "properties": {
+            "sourceFolder": {
+              "type": "string",
+              "title": "Sources folder",
+              "description": "Folder name inside the wiki folder.",
+              "default": "sources",
+              "x-msty-section": "sources"
+            },
+            "wikiFolder": {
+              "type": "string",
+              "title": "Wiki folder",
+              "description": "Folder name for maintained pages.",
+              "default": "wiki",
+              "x-msty-section": "sources"
+            },
+            "reviewFolder": {
+              "type": "string",
+              "title": "Review folder",
+              "description": "Folder name for proposed changes.",
+              "default": "reviews",
+              "x-msty-section": "sources"
+            },
+            "schemaPath": {
+              "type": "string",
+              "title": "Wiki guide page",
+              "description": "Markdown page that guides how the wiki is organized.",
+              "default": "wiki/schema.md",
+              "x-msty-section": "sources"
+            },
+            "fileTypes": {
+              "type": "string",
+              "title": "Files to read",
+              "description": "Comma-separated extensions.",
+              "default": "md,mdx,txt,pdf",
+              "x-msty-section": "sources"
+            },
+            "ignorePatterns": {
+              "type": "string",
+              "title": "Files to skip",
+              "description": "Comma-separated file or folder patterns.",
+              "default": "",
+              "x-msty-section": "sources"
+            },
+            "reviewBeforeApply": {
+              "type": "boolean",
+              "title": "Review changes first",
+              "default": false,
+              "x-msty-section": "updates"
+            },
+            "autoApplySourcePages": {
+              "type": "boolean",
+              "title": "Refresh source pages automatically",
+              "default": true,
+              "x-msty-section": "updates"
+            },
+            "pdfMaxPages": {
+              "type": "number",
+              "title": "PDF page limit",
+              "description": "Maximum pages to read from each PDF.",
+              "minimum": 1,
+              "maximum": 120,
+              "multipleOf": 1,
+              "default": 40,
+              "x-msty-control": "slider",
+              "x-msty-section": "documents"
+            },
+            "ocr": {
+              "type": "string",
+              "title": "Reading scanned pages",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "Auto"
+                },
+                {
+                  "const": "off",
+                  "title": "Off"
+                }
+              ],
+              "default": "auto",
+              "x-msty-control": "segmented",
+              "x-msty-section": "documents"
+            },
+            "ingestModel": {
+              "type": "string",
+              "title": "Update model",
+              "format": "msty-model-assignment",
+              "default": "living_wiki_writer",
+              "x-msty-section": "models"
+            }
+          }
+        }
+      }
+    ],
+    "modelAssignments": [
+      {
+        "id": "living_wiki_writer",
+        "label": "Living Wiki Writer",
+        "description": "A careful model for proposing grounded wiki updates from source files."
+      }
+    ],
+    "chatContextProviders": [
+      {
+        "id": "living_wiki_chat_context",
+        "label": "Living Wiki",
+        "description": "Use maintained wiki pages and source summaries in chat.",
+        "command": "livingWiki.provideChatContext",
+        "scopesCommand": "livingWiki.listChatScopes",
+        "scopeSelection": {
+          "required": true,
+          "allowOnce": true,
+          "allowChat": true,
+          "allowAgent": true,
+          "defaultGrant": "once"
+        },
+        "mode": "manual",
+        "priority": 50
+      }
+    ],
+    "tools": [
+      {
+        "id": "living_wiki_list_wikis",
+        "name": "living_wiki_list_wikis",
+        "description": "List Living Wiki sources active for this run, including wiki IDs to use with other Living Wiki tools.",
+        "command": "livingWiki.tool.listWikis",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        },
+        "priority": 50
+      },
+      {
+        "id": "living_wiki_read_index",
+        "name": "living_wiki_read_index",
+        "description": "Read the index, overview, and log pages for a selected Living Wiki source before drilling into details.",
+        "command": "livingWiki.tool.readIndex",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wikiId": {
+              "type": "string",
+              "description": "The wikiId from living_wiki_list_wikis. Optional when only one Living Wiki source is active."
+            }
+          }
+        },
+        "priority": 50
+      },
+      {
+        "id": "living_wiki_search",
+        "name": "living_wiki_search",
+        "description": "Search selected Living Wiki pages and source summaries for a query.",
+        "command": "livingWiki.tool.search",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wikiId": {
+              "type": "string",
+              "description": "The wikiId from living_wiki_list_wikis. Optional when only one Living Wiki source is active."
+            },
+            "query": {
+              "type": "string",
+              "description": "What to search for."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Maximum page results."
+            },
+            "sourceLimit": {
+              "type": "number",
+              "description": "Maximum source-summary results."
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "priority": 50
+      },
+      {
+        "id": "living_wiki_read_page",
+        "name": "living_wiki_read_page",
+        "description": "Read a selected Living Wiki markdown page by path.",
+        "command": "livingWiki.tool.readPage",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wikiId": {
+              "type": "string",
+              "description": "The wikiId from living_wiki_list_wikis. Optional when only one Living Wiki source is active."
+            },
+            "path": {
+              "type": "string",
+              "description": "Wiki page path, such as wiki/index.md or concepts/onboarding.md."
+            },
+            "maxCharacters": {
+              "type": "number",
+              "description": "Maximum characters to return."
+            }
+          },
+          "required": [
+            "path"
+          ]
+        },
+        "priority": 50
+      },
+      {
+        "id": "living_wiki_read_source_summary",
+        "name": "living_wiki_read_source_summary",
+        "description": "Read a maintained summary for a source file referenced by a Living Wiki page.",
+        "command": "livingWiki.tool.readSourceSummary",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wikiId": {
+              "type": "string",
+              "description": "The wikiId from living_wiki_list_wikis. Optional when only one Living Wiki source is active."
+            },
+            "path": {
+              "type": "string",
+              "description": "Source path from the wiki, such as sources/research.pdf."
+            }
+          },
+          "required": [
+            "path"
+          ]
+        },
+        "priority": 50
+      },
+      {
+        "id": "living_wiki_list_related",
+        "name": "living_wiki_list_related",
+        "description": "List source references and linked pages related to a Living Wiki page.",
+        "command": "livingWiki.tool.listRelated",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wikiId": {
+              "type": "string",
+              "description": "The wikiId from living_wiki_list_wikis. Optional when only one Living Wiki source is active."
+            },
+            "path": {
+              "type": "string",
+              "description": "Wiki page path."
+            }
+          },
+          "required": [
+            "path"
+          ]
+        },
+        "priority": 50
+      },
+      {
+        "id": "living_wiki_propose_update",
+        "name": "living_wiki_propose_update",
+        "description": "Create a review item proposing an update to a Living Wiki page after useful new synthesis.",
+        "command": "livingWiki.tool.proposeUpdate",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wikiId": {
+              "type": "string",
+              "description": "The wikiId from living_wiki_list_wikis. Optional when only one Living Wiki source is active."
+            },
+            "targetPath": {
+              "type": "string",
+              "description": "Target wiki page path."
+            },
+            "title": {
+              "type": "string",
+              "description": "Review title."
+            },
+            "proposal": {
+              "type": "string",
+              "description": "Proposed markdown content."
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why this update is useful."
+            }
+          },
+          "required": [
+            "targetPath",
+            "proposal"
+          ]
+        },
+        "priority": 50
+      }
+    ],
+    "messageInlineItems": [
+      {
+        "id": "living_wiki_save_reply",
+        "label": "Add to Living Wiki",
+        "tooltip": "Add this reply to Living Wiki review",
+        "placement": "message.after",
+        "when": "message.assistant",
+        "command": "livingWiki.createReviewFromMessage",
+        "icon": "book",
+        "priority": 40
+      }
+    ],
+    "commands": [
+      {
+        "id": "living_wiki_open",
+        "name": "living-wiki",
+        "label": "Open Living Wiki",
+        "description": "Open the Living Wiki workspace.",
+        "command": "livingWiki.open"
+      },
+      {
+        "id": "living_wiki_update_now",
+        "name": "living-wiki-update",
+        "label": "Update Living Wiki",
+        "description": "Read changed source files and prepare wiki updates.",
+        "command": "livingWiki.updateNow"
+      }
+    ],
+    "workspaceItems": [
+      {
+        "id": "living_wiki",
+        "title": "Living Wiki",
+        "label": "Living Wiki",
+        "description": "Keep a markdown wiki current from notes, text files, and PDFs.",
+        "icon": "static/icon.svg",
+        "entry": "view.js",
+        "size": "wide"
+      }
+    ],
+    "fullViews": [
+      {
+        "id": "living_wiki_view",
+        "title": "Living Wiki",
+        "entry": "view.js",
+        "size": "wide"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "update_living_wiki",
+        "taskType": "extension",
+        "name": "Update Living Wiki",
+        "description": "Keep the wiki current when source files change.",
+        "command": "livingWiki.ingestChangedFiles",
+        "commandTitle": "Update Living Wiki",
+        "arguments": {
+          "mode": "changed"
+        },
+        "trigger": {
+          "kind": "manual"
+        }
+      }
+    ]
+  }
+}

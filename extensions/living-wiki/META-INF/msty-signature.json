@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "signatureType": "msty-extension-package",
+  "algorithm": "Ed25519",
+  "hashAlgorithm": "SHA-256",
+  "signedAt": "2026-07-23T02:47:16.111Z",
+  "extensionId": "ai.msty.official.living-wiki",
+  "extensionVersion": "1.1.12",
+  "authorName": "Msty Team",
+  "certificateId": "msty-official-packages-v1",
+  "files": [
+    {
+      "path": "core.js",
+      "sha256": "pZ7MCr2JTQJiO1vV5OyjxCuKCyYoOZiHgKUplFk4FRo="
+    },
+    {
+      "path": "drawer.js",
+      "sha256": "iSmK3ov0dyPZDGUyUfIfCMhk+866idG/Ceo0Le3VwPI="
+    },
+    {
+      "path": "extension.js",
+      "sha256": "U2WFu0pvIXrKZytYByIRBuXDlUDfYD/nItYL7MEplNA="
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "egVfm8aN6p6OroQk6DyTlcrvjW4NtkrKgC93UoRrbpY="
+    },
+    {
+      "path": "README.md",
+      "sha256": "AYd7ETDnZBu4EqyYgVcQKyK7AC/sfIsJI+3qx9rxvp8="
+    },
+    {
+      "path": "shared.js",
+      "sha256": "r0J1I5MpgRytTUM561fpGpSL/m16rddtdKdgyrncxfg="
+    },
+    {
+      "path": "static/icon.svg",
+      "sha256": "CJYiVg1HtYenWqvEcJLEc3JFDAUyjC75QRiBZtrBH5w="
+    },
+    {
+      "path": "view.css",
+      "sha256": "HCnVOu7nh4SkVazscrrgp14vTjKiUYEIGs+iIq92l0M="
+    },
+    {
+      "path": "view.js",
+      "sha256": "dT0InYtLDn62STbT9NG5cVWmvPNxOlQHN1JGeVatVi0="
+    }
+  ],
+  "signature": "xhYvghRa6eaNslgB4RWOWu1TVt08oUS/IZD2FV+7xtcL3zf+OisHC+r07i5uhX8RwUF2/Zw4aHF4PKfv4xccBg=="
+}
